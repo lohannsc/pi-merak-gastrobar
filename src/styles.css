@@ -581,6 +581,9 @@ p {
   max-width: 52ch;
 }
 .adicionar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   font-size: 0.68rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -591,6 +594,35 @@ p {
     opacity 0.4s,
     transform 0.4s;
 }
+
+.adicionar-icone {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+.adicionar-icone::before,
+.adicionar-icone::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.adicionar-icone::before {
+  width: 11px;
+  height: 1px;
+  top: 5px;
+  left: 0;
+}
+
+.adicionar-icone::after {
+  width: 1px;
+  height: 11px;
+  top: 0;
+  left: 5px;
+}
+
 .menu-item:hover .adicionar,
 .adicionar:focus-visible {
   opacity: 1;
