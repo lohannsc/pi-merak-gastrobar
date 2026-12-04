@@ -49,16 +49,17 @@ h1,
 h2,
 h3 {
   font-family: var(--serif);
-  font-weight: 300;
   line-height: 1.1;
   margin: 0 0 1.2rem;
   letter-spacing: -0.01em;
 }
 h1 {
   font-size: clamp(2.8rem, 6vw, 5.2rem);
+  font-weight: 300;
 }
 h2 {
   font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 300;
 }
 h3 {
   font-size: 1.45rem;
@@ -71,6 +72,9 @@ em {
 p {
   margin: 0 0 1.1rem;
   color: var(--suave);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
 }
 .container {
   width: min(1200px, 100% - 3rem);
