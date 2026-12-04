@@ -20,12 +20,12 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  margin: 0;
+ margin: 0;
   background: var(--papel);
   color: var(--tinta);
   font-family: var(--sans);
-  font-weight: 300;
-  font-size: 16px;
+  font-weight: 400;
+  font-size: 17.6px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
@@ -88,12 +88,12 @@ p {
   padding-bottom: 5rem;
 }
 .sobretitulo {
-  font-size: 0.72rem;
-  letter-spacing: 0.32em;
+  font-size: 0.9rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--cobre);
   margin-bottom: 1.4rem;
-  font-weight: 400;
+  font-weight: 500;
 }
 .secao-topo {
   text-align: center;
@@ -107,10 +107,10 @@ p {
   padding: 1rem 2.4rem;
   background: var(--musgo);
   color: var(--papel);
-  font-size: 0.75rem;
-  letter-spacing: 0.25em;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  font-weight: 400;
+  font-weight: 500;
   transition:
     background 0.4s,
     color 0.4s,
@@ -239,12 +239,12 @@ p {
   gap: clamp(1.5rem, 2.5vw, 2.4rem);
 }
 .nav-links a {
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-weight: 400;
+  font-weight: 500;
   position: relative;
-  opacity: 0.8;
+  opacity: 0.9;
   transition: opacity 0.3s;
 }
 .nav-links a:hover,
