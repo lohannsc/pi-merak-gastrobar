@@ -32,8 +32,8 @@ class LayoutComponent {
         <div class="row g-4">
           <div class="col-md-4"><h6>Merak Gastrobar</h6><p>Do almoço ao jantar. Esse é o lugar!</p>
             <a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></div>
-          <div class="col-md-4"><h6>Endereço</h6><p>${CONFIG.endereco}</p></div>
-          <div class="col-md-4"><h6>Horários</h6><p class="mb-1">Ter a Sex: 11h30–15h | 17h30–00h</p><p>Sáb e Dom: 11h30–01h</p></div>
+          <div class="col-md-4"><h6>Endereço</h6><p>${CONFIG.endereco}</p><p><a href="tel:+${CONFIG.whatsapp}">${CONFIG.telefone}</a></p></div>
+          <div class="col-md-4"><h6>Horários</h6><p class="mb-1">Seg: 16h–00h</p><p class="mb-1">Ter a Sex: 16h–01h</p><p>Sáb e Dom: 11h–01h</p></div>
         </div>
         <p class="text-center mt-4 mb-0 small">&copy; 2026 Merak Gastrobar — Projeto Integrador Web</p>
       </div></footer>
