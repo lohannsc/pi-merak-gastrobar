@@ -143,12 +143,31 @@ p {
   gap: 0.8rem;
   color: var(--tinta);
 }
-.link-seta::after {
-  content: "→";
+.link-seta::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.4s var(--suave-in);
+
+}
+
+.link-seta::after{
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
   transition: transform 0.4s var(--suave-in);
 }
+
+.link-seta:hover::before {
+  transform: translateX(4px);
+}
+
 .link-seta:hover::after {
-  transform: translateX(6px);
+  transform: translateX(4px) rotate(45deg);
 }
 .link-simples {
   font-size: 0.75rem;
