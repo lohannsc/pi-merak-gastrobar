@@ -1,0 +1,7 @@
+:root{
+  --bg:#0E0E0D; --surface:#151513; --footer:#090908;
+  --ivory:#F4F1EA; --muted:#9A958C; --bronze:#B89768; --bronze-hover:#C9AA7E;
+  --line:1px solid rgba(244,241,234,.16);
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
+}

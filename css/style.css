@@ -1,0 +1,59 @@
+*,*::before,*::after{border-radius:0!important}
+body{background:var(--bg);color:var(--ivory);font-family:var(--font-body);font-weight:300;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+.muted{color:var(--muted)} .ivory{color:var(--ivory);font-weight:500}
+.section{padding:4.5rem 0}
+.page-top{padding-top:8rem}
+.section-title{font-family:var(--font-display);font-weight:500;font-size:2.4rem;text-align:center;padding-bottom:.8rem;margin-bottom:2.2rem;border-bottom:1px solid var(--bronze)}
+.eyebrow{color:var(--bronze);letter-spacing:.35em;font-size:.78rem;text-align:center;margin-bottom:1rem}
+.display{font-family:var(--font-display);font-weight:500;font-size:clamp(2.2rem,5vw,3.8rem);text-align:center;line-height:1.1}
+
+/* Navbar */
+.merak-navbar{position:absolute;top:0;left:0;right:0;z-index:20;padding:1.4rem 0}
+.merak-navbar.solid{background:var(--bg);border-bottom:var(--line);position:fixed}
+.wordmark{text-decoration:none;color:var(--ivory);display:flex;flex-direction:column;line-height:1}
+.wordmark b{font-family:var(--font-display);font-weight:500;font-size:1.9rem;letter-spacing:.12em}
+.wordmark small{font-size:.5rem;letter-spacing:.45em;margin-top:3px;padding-left:2px}
+.merak-navbar .nav-link,.cart-link{color:var(--ivory);font-size:.9rem;opacity:.85;text-decoration:none}
+.merak-navbar .nav-link:hover,.cart-link:hover,.merak-navbar .nav-link.active{color:var(--bronze);opacity:1}
+.navbar-toggler{border-color:rgba(244,241,234,.35)}
+.navbar-toggler-icon{filter:invert(1)}
+
+/* Botões */
+.btn-merak,.btn-merak-outline{font-size:.88rem;letter-spacing:.04em;padding:.65rem 1.4rem;transition:.25s}
+.btn-merak{background:var(--bronze);border:1px solid var(--bronze);color:var(--bg);font-weight:500}
+.btn-merak:hover{background:var(--bronze-hover);border-color:var(--bronze-hover);color:var(--bg)}
+.btn-merak-outline{background:transparent;border:1px solid rgba(244,241,234,.35);color:var(--ivory)}
+.btn-merak-outline:hover{border-color:var(--bronze);color:var(--bronze);background:transparent}
+
+/* Hero */
+.hero{min-height:88vh;display:flex;align-items:center;justify-content:center;padding:7rem 1rem 5rem;
+  background:linear-gradient(180deg,rgba(14,14,13,.55) 0%,rgba(14,14,13,.35) 40%,var(--bg) 100%),
+  url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat}
+.hero-content{max-width:900px;text-align:center}
+
+/* Produtos (grade aberta) */
+.produto img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.produto-topo{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0 .6rem;border-bottom:var(--line);font-size:1.05rem}
+.produto-topo .preco{white-space:nowrap}
+.produto p{color:var(--muted);font-size:.9rem;margin:.8rem 0 1rem;min-height:2.8em}
+.filtros{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:3rem}
+
+/* Painéis e formulários */
+.painel{background:var(--surface);border:var(--line);padding:2rem}
+.merak-input{background:var(--bg);border:var(--line);color:var(--ivory)}
+.merak-input:focus{background:var(--bg);color:var(--ivory);border-color:var(--bronze);box-shadow:none}
+.foto{aspect-ratio:4/3;object-fit:cover}
+.item-carrinho{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.1rem 0;border-bottom:var(--line)}
+.qtd{display:flex;align-items:center;gap:.7rem}
+.qtd button{background:none;border:1px solid rgba(244,241,234,.35);color:var(--ivory);width:30px;height:30px}
+.qtd button:hover{border-color:var(--bronze);color:var(--bronze)}
+.linha-total{display:flex;justify-content:space-between;font-size:1.2rem;padding:1rem 0;margin-bottom:1rem;border-top:var(--line)}
+.linha-total strong{color:var(--bronze);font-weight:500}
+.vazio{text-align:center;padding:3rem 0;color:var(--muted)}
+
+/* Rodapé / toast */
+.merak-footer{background:var(--footer);border-top:var(--line);padding:3.5rem 0 1.5rem;font-size:.88rem;color:var(--muted)}
+.merak-footer h6{color:var(--ivory);font-family:var(--font-display);font-size:1.2rem;font-weight:500;letter-spacing:.05em}
+.merak-footer a{color:var(--bronze);text-decoration:none}
+.toast{background:var(--surface);color:var(--ivory);border:1px solid var(--bronze)}
