@@ -2,7 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useCarrinho } from '../context/CarrinhoContext';
 
-const LINKS = [['/', 'Início'], ['/cardapio', 'Cardápio'], ['/sobre', 'A Casa'], ['/sobre#reservas', 'Reservas'], ['/sobre#contato', 'Contato']];
+const LINKS = [
+  { para: '/', texto: 'Início' },
+  { para: '/cardapio', texto: 'Cardápio' },
+  { para: '/sobre', texto: 'A Casa' },
+  { para: '/sobre#reservas', texto: 'Reservas' },
+  { para: '/sobre#contato', texto: 'Contato' },
+];
 
 export default function Navbar() {
   const { quantidadeTotal } = useCarrinho();
@@ -11,28 +17,52 @@ export default function Navbar() {
   const [aberto, setAberto] = useState(false);
 
   useEffect(() => {
-    const f = () => setRolada(scrollY > 30);
-    f();
-    addEventListener('scroll', f, { passive: true });
-    return () => removeEventListener('scroll', f);
+    const atualizar = () => setRolada(window.scrollY > 30);
+    atualizar();
+    window.addEventListener('scroll', atualizar, { passive: true });
+    return () => window.removeEventListener('scroll', atualizar);
   }, []);
+
   useEffect(() => setAberto(false), [pathname]);
 
-  const clara = pathname === '/' && !rolada && !aberto; // sobre a foto do hero, texto claro
+  const sobreFoto = pathname === '/' && !rolada && !aberto;
+  const classes = ['nav', rolada && 'nav-rolada', sobreFoto && 'nav-clara'].filter(Boolean).join(' ');
+
   return (
-    <header className={`nav ${rolada ? 'nav-rolada' : ''} ${clara ? 'nav-clara' : ''}`}>
-      <Link to="/" className="marca" aria-label="Merak Gastrobar — início">
-        <img src="img/logo.png" alt="" />
+    <header className={classes}>
+      <Link to="/" className="marca" aria-label="Merak Gastrobar, página inicial">
+        <img src="/img/logo.webp" alt="" width="68" height="68" />
         <span>Merak</span>
       </Link>
-      <button className="nav-toggle" onClick={() => setAberto(!aberto)} aria-label="Abrir menu" aria-expanded={aberto}>
-        <span /><span />
+
+      <button
+        className="nav-toggle"
+        onClick={() => setAberto(!aberto)}
+        aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
+        aria-expanded={aberto}
+        aria-controls="menu-principal"
+      >
+        <span />
+        <span />
       </button>
-      <nav className={`nav-links ${aberto ? 'aberto' : ''}`}>
-        {LINKS.map(([to, txt]) => (
-          <NavLink key={to} to={to} end={!to.includes('#')} className={({ isActive }) => (isActive && !to.includes('#') ? 'ativo' : '')}>{txt}</NavLink>
+
+      <nav id="menu-principal" className={`nav-links ${aberto ? 'aberto' : ''}`}>
+        {LINKS.map(({ para, texto }) => (
+          <NavLink
+            key={para}
+            to={para}
+            end
+            className={({ isActive }) => (isActive && !para.includes('#') ? 'ativo' : undefined)}
+          >
+            {texto}
+          </NavLink>
         ))}
-        <Link to="/carrinho" className="nav-pedido">Pedido <sup key={quantidadeTotal} className="contador">{quantidadeTotal}</sup></Link>
+        <Link to="/carrinho" className="nav-pedido">
+          Pedido{' '}
+          <sup key={quantidadeTotal} className="contador" aria-label={`${quantidadeTotal} itens`}>
+            {quantidadeTotal}
+          </sup>
+        </Link>
       </nav>
     </header>
   );

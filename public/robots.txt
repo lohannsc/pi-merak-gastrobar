@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /carrinho
+
+Sitemap: https://merak-gastrobar.vercel.app/sitemap.xml

@@ -1,16 +1,20 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { CarrinhoProvider } from './context/CarrinhoContext';
 import './styles.css';
 
-createRoot(document.getElementById('root')).render(
+const raiz = document.getElementById('root');
+const aplicacao = (
   <StrictMode>
-    <HashRouter>
+    <BrowserRouter>
       <CarrinhoProvider>
         <App />
       </CarrinhoProvider>
-    </HashRouter>
+    </BrowserRouter>
   </StrictMode>
 );
+
+if (raiz.hasChildNodes()) hydrateRoot(raiz, aplicacao);
+else createRoot(raiz).render(aplicacao);

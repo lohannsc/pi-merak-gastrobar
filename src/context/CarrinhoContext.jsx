@@ -1,44 +1,79 @@
-/** Service do carrinho como Context: estado, regras de negócio e localStorage. */
-import { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { CONFIG } from '../config';
-import { cardapioRepository } from '../data/cardapioRepository';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { buscarProduto } from '../data/cardapio';
 
-const Ctx = createContext(null);
+const CHAVE_STORAGE = 'merak_carrinho_v2';
+const CarrinhoContext = createContext(null);
 
-const carregar = () => {
-  try { return JSON.parse(localStorage.getItem(CONFIG.storageKey)) || []; } catch { return []; }
-};
-
-export function CarrinhoProvider({ children }) {
-  const [itens, setItens] = useState(carregar);
-  const [aviso, setAviso] = useState(null);
-
-  useEffect(() => { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(itens)); } catch {} }, [itens]); // RF05
-
-  const notificar = useCallback((msg) => setAviso({ msg, id: Date.now() }), []);
-
-  const adicionar = (id) => {
-    const p = cardapioRepository.buscarPorId(id);
-    if (!p) return;
-    setItens((atual) => atual.some((i) => i.id === id) // RN01: não duplica linha
-      ? atual.map((i) => (i.id === id ? { ...i, quantidade: i.quantidade + 1 } : i))
-      : [...atual, { id: p.id, nome: p.nome, preco: p.preco, quantidade: 1 }]);
-    notificar(`${p.nome} adicionado ao pedido`);
-  };
-  const alterarQuantidade = (id, delta) => setItens((atual) => atual
-    .map((i) => (i.id === id ? { ...i, quantidade: i.quantidade + delta } : i))
-    .filter((i) => i.quantidade > 0)); // RN02
-  const remover = (id) => setItens((atual) => atual.filter((i) => i.id !== id));
-  const limpar = () => setItens([]);
-
-  const quantidadeTotal = itens.reduce((s, i) => s + i.quantidade, 0);
-  const valorTotal = itens.reduce((s, i) => s + i.preco * i.quantidade, 0);
-
-  return (
-    <Ctx.Provider value={{ itens, adicionar, alterarQuantidade, remover, limpar, quantidadeTotal, valorTotal, aviso, notificar }}>
-      {children}
-    </Ctx.Provider>
-  );
+// Só ids e quantidades vão para o navegador; nome e preço vêm sempre do cardápio.
+function carregarCarrinho() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE_STORAGE));
+    if (!Array.isArray(salvo)) return [];
+    return salvo.filter(
+      (item) => buscarProduto(item.id) && Number.isInteger(item.quantidade) && item.quantidade > 0,
+    );
+  } catch {
+    return [];
+  }
 }
 
-export const useCarrinho = () => useContext(Ctx);
+export function CarrinhoProvider({ children }) {
+  const [linhas, setLinhas] = useState([]);
+  const [carregado, setCarregado] = useState(false);
+  const [aviso, setAviso] = useState(null);
+
+  useEffect(() => {
+    setLinhas(carregarCarrinho());
+    setCarregado(true);
+  }, []);
+
+  useEffect(() => {
+    if (carregado) localStorage.setItem(CHAVE_STORAGE, JSON.stringify(linhas));
+  }, [linhas, carregado]);
+
+  const notificar = useCallback((mensagem) => setAviso({ mensagem, id: Date.now() }), []);
+
+  const alterarQuantidade = useCallback((id, delta) => {
+    setLinhas((atual) =>
+      atual
+        .map((linha) => (linha.id === id ? { ...linha, quantidade: linha.quantidade + delta } : linha))
+        .filter((linha) => linha.quantidade > 0),
+    );
+  }, []);
+
+  const adicionar = useCallback(
+    (id) => {
+      const produto = buscarProduto(id);
+      if (!produto) return;
+      setLinhas((atual) =>
+        atual.some((linha) => linha.id === id)
+          ? atual.map((linha) => (linha.id === id ? { ...linha, quantidade: linha.quantidade + 1 } : linha))
+          : [...atual, { id, quantidade: 1 }],
+      );
+      notificar(`${produto.nome} adicionado ao pedido`);
+    },
+    [notificar],
+  );
+
+  const remover = useCallback((id) => setLinhas((atual) => atual.filter((linha) => linha.id !== id)), []);
+  const limpar = useCallback(() => setLinhas([]), []);
+
+  const valor = useMemo(() => {
+    const itens = linhas.map((linha) => ({ ...buscarProduto(linha.id), quantidade: linha.quantidade }));
+    return {
+      itens,
+      quantidadeTotal: itens.reduce((soma, item) => soma + item.quantidade, 0),
+      valorTotal: itens.reduce((soma, item) => soma + item.preco * item.quantidade, 0),
+      aviso,
+      adicionar,
+      alterarQuantidade,
+      remover,
+      limpar,
+      notificar,
+    };
+  }, [linhas, aviso, adicionar, alterarQuantidade, remover, limpar, notificar]);
+
+  return <CarrinhoContext.Provider value={valor}>{children}</CarrinhoContext.Provider>;
+}
+
+export const useCarrinho = () => useContext(CarrinhoContext);

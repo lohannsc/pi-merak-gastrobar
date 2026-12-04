@@ -1,15 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merak Gastrobar</title>
-  <meta name="description" content="Merak Gastrobar: cozinha autoral, coquetelaria e vinhos em Palmas - TO.">
-  <link rel="icon" href="img/logo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merak Gastrobar | Palmas - TO</title>
+    <meta
+      name="description"
+      content="Merak Gastrobar em Palmas - TO: cozinha autoral, coquetelaria, chopp e vinhos em um ambiente arborizado. Do almoço ao jantar."
+    />
+    <meta name="theme-color" content="#24322a" />
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-500.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Merak Gastrobar" />
+    <meta property="og:image" content="https://merak-gastrobar.vercel.app/img/og-merak.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Merak Gastrobar",
+        "image": "https://merak-gastrobar.vercel.app/img/og-merak.jpg",
+        "url": "https://merak-gastrobar.vercel.app",
+        "telephone": "+55-63-99258-8050",
+        "servesCuisine": ["Brasileira", "Petiscos", "Coquetelaria"],
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Aldeia Center - Q. 203 Sul, Alameda 9 - Plano Diretor Sul",
+          "addressLocality": "Palmas",
+          "addressRegion": "TO",
+          "postalCode": "77015-222",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Monday",
+            "opens": "16:00",
+            "closes": "23:59"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "16:00",
+            "closes": "01:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Saturday", "Sunday"],
+            "opens": "11:00",
+            "closes": "01:00"
+          }
+        ],
+        "sameAs": ["https://instagram.com/merakgastrobar"]
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>Ative o JavaScript para navegar no site do Merak Gastrobar.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

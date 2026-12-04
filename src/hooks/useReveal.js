@@ -1,15 +1,18 @@
 import { useEffect } from 'react';
 
-/** Revela elementos [data-reveal] suavemente ao entrarem na tela. */
-export default function useReveal(deps = []) {
+export default function useReveal(chave) {
   useEffect(() => {
-    const els = document.querySelectorAll('[data-reveal]:not(.visivel)');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach((e) => e.classList.add('visivel')); return; }
-    const io = new IntersectionObserver((entradas) => entradas.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); }
-    }), { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+    const elementos = document.querySelectorAll('[data-reveal]:not(.visivel)');
+    const observador = new IntersectionObserver(
+      (entradas) =>
+        entradas.forEach(({ isIntersecting, target }) => {
+          if (!isIntersecting) return;
+          target.classList.add('visivel');
+          observador.unobserve(target);
+        }),
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' },
+    );
+    elementos.forEach((elemento) => observador.observe(elemento));
+    return () => observador.disconnect();
+  }, [chave]);
 }

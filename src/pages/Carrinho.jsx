@@ -1,62 +1,174 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Cabecalho from '../components/Cabecalho';
+import Seo from '../components/Seo';
+import { abrirWhatsApp, PADRAO_TELEFONE } from '../config';
 import { useCarrinho } from '../context/CarrinhoContext';
-import { moeda } from '../models/Produto';
-import { whats } from '../config';
+import { formatarMoeda } from '../utils/formatar';
+import { gerarCodigoPedido, montarMensagemPedido } from '../utils/pedido';
+
+const MESA = 'Consumo na mesa';
+const DELIVERY = 'Delivery (Palmas - TO)';
+const MODALIDADES = [MESA, 'Retirada no balcão', DELIVERY];
+const CLIENTE_INICIAL = { nome: '', telefone: '', modalidade: MESA, mesa: '', endereco: '', observacao: '' };
 
 export default function Carrinho() {
-  const { itens, alterarQuantidade, remover, limpar, valorTotal, notificar } = useCarrinho();
-  const [modalidade, setModalidade] = useState('Consumo na mesa');
-  const [obs, setObs] = useState('');
+  const { itens, valorTotal, alterarQuantidade, remover, limpar, notificar } = useCarrinho();
+  const [cliente, setCliente] = useState(CLIENTE_INICIAL);
+  const [codigoEnviado, setCodigoEnviado] = useState('');
 
-  const finalizar = () => { // RF06
-    if (!itens.length) return notificar('Adicione ao menos um item.'); // RN03
-    const linhas = itens.map((i) => `• ${i.quantidade}x ${i.nome} (${moeda(i.preco * i.quantidade)})`);
-    whats(`*Novo Pedido - Merak Gastrobar*\n*Modalidade:* ${modalidade}\n*Obs/Mesa:* ${obs || 'Nenhuma'}\n\n${linhas.join('\n')}\n\n*Total: ${moeda(valorTotal)}*`);
+  const campo = (nome) => ({
+    name: nome,
+    value: cliente[nome],
+    onChange: (e) => setCliente({ ...cliente, [nome]: e.target.value }),
+  });
+
+  const finalizar = (e) => {
+    e.preventDefault();
+    if (!itens.length) {
+      notificar('Adicione ao menos um item.');
+      return;
+    }
+
+    const codigo = gerarCodigoPedido();
+    const dados = {
+      ...cliente,
+      nome: cliente.nome.trim(),
+      mesa: cliente.modalidade === MESA ? cliente.mesa.trim() : '',
+      endereco: cliente.modalidade === DELIVERY ? cliente.endereco.trim() : '',
+      observacao: cliente.observacao.trim(),
+    };
+
+    abrirWhatsApp(montarMensagemPedido({ codigo, cliente: dados, itens, valorTotal }));
+    setCodigoEnviado(codigo);
+  };
+
+  const novoPedido = () => {
+    limpar();
+    setCodigoEnviado('');
   };
 
   return (
     <div className="container pagina-topo">
-      <header className="secao-topo">
-        <p className="sobretitulo">Pedido</p>
-        <h1>Seu pedido</h1>
-      </header>
+      <Seo
+        titulo="Seu pedido"
+        descricao="Revise seu pedido e envie para o Merak Gastrobar pelo WhatsApp."
+        caminho="/carrinho"
+      />
+      <meta name="robots" content="noindex" />
+      <Cabecalho sobretitulo="Pedido" titulo="Seu pedido" nivel={1} />
+
       <div className="pedido">
         <div>
-          {itens.length ? itens.map((i) => (
-            <div key={i.id} className="pedido-item">
-              <div>
-                <h3>{i.nome}</h3>
-                <small>{moeda(i.preco)} cada</small>
+          {itens.length ? (
+            itens.map((item) => (
+              <div key={item.id} className="pedido-item">
+                <div>
+                  <h3>{item.nome}</h3>
+                  <small>{formatarMoeda(item.preco)} cada</small>
+                </div>
+                <div className="qtd">
+                  <button onClick={() => alterarQuantidade(item.id, -1)} aria-label={`Diminuir ${item.nome}`}>
+                    −
+                  </button>
+                  <span>{item.quantidade}</span>
+                  <button onClick={() => alterarQuantidade(item.id, 1)} aria-label={`Aumentar ${item.nome}`}>
+                    +
+                  </button>
+                </div>
+                <span className="preco">{formatarMoeda(item.preco * item.quantidade)}</span>
+                <button
+                  className="remover"
+                  onClick={() => remover(item.id)}
+                  aria-label={`Remover ${item.nome}`}
+                >
+                  Remover
+                </button>
               </div>
-              <div className="qtd">
-                <button onClick={() => alterarQuantidade(i.id, -1)} aria-label="Diminuir">−</button>
-                <span>{i.quantidade}</span>
-                <button onClick={() => alterarQuantidade(i.id, 1)} aria-label="Aumentar">+</button>
-              </div>
-              <span className="preco">{moeda(i.preco * i.quantidade)}</span>
-              <button className="remover" onClick={() => remover(i.id)} aria-label={`Remover ${i.nome}`}>Remover</button>
-            </div>
-          )) : (
+            ))
+          ) : (
             <div className="vazio">
               <p>Seu pedido ainda está vazio.</p>
-              <Link to="/cardapio" className="btn">Ver cardápio</Link>
+              <Link to="/cardapio" className="btn">
+                Ver cardápio
+              </Link>
             </div>
           )}
         </div>
-        <aside className="resumo">
-          <label>Modalidade
-            <select value={modalidade} onChange={(e) => setModalidade(e.target.value)}>
-              <option>Consumo na mesa</option><option>Retirada no balcão</option><option>Delivery (Palmas - TO)</option>
+
+        <form className="resumo" onSubmit={finalizar}>
+          {codigoEnviado && (
+            <div className="pedido-enviado" role="status">
+              <span>Pedido enviado</span>
+              <strong>{codigoEnviado}</strong>
+              <p>Guarde este código. Ele identifica o seu pedido no WhatsApp do Merak.</p>
+              <button type="button" className="link-simples" onClick={novoPedido}>
+                Começar novo pedido
+              </button>
+            </div>
+          )}
+
+          <label>
+            Nome
+            <input required maxLength={80} autoComplete="name" {...campo('nome')} />
+          </label>
+          <label>
+            WhatsApp
+            <input
+              required
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="(63) 99999-9999"
+              pattern={PADRAO_TELEFONE}
+              maxLength={20}
+              {...campo('telefone')}
+            />
+          </label>
+          <label>
+            Modalidade
+            <select {...campo('modalidade')}>
+              {MODALIDADES.map((opcao) => (
+                <option key={opcao}>{opcao}</option>
+              ))}
             </select>
           </label>
-          <label>Observações ou nº da mesa
-            <input value={obs} onChange={(e) => setObs(e.target.value)} placeholder="Ex.: mesa 12, ponto da carne" />
+          {cliente.modalidade === MESA && (
+            <label>
+              Número da mesa
+              <input required inputMode="numeric" pattern="[0-9]{1,3}" maxLength={3} {...campo('mesa')} />
+            </label>
+          )}
+          {cliente.modalidade === DELIVERY && (
+            <label>
+              Endereço de entrega
+              <input
+                required
+                maxLength={160}
+                autoComplete="street-address"
+                placeholder="Rua, número, quadra e bairro"
+                {...campo('endereco')}
+              />
+            </label>
+          )}
+          <label>
+            Observações
+            <input placeholder="Ex.: ponto da carne, sem cebola" maxLength={200} {...campo('observacao')} />
           </label>
-          <div className="total"><span>Total</span><strong>{moeda(valorTotal)}</strong></div>
-          <button className="btn largo" onClick={finalizar}>Finalizar pelo WhatsApp</button>
-          {itens.length > 0 && <button className="link-simples" onClick={limpar}>Esvaziar pedido</button>}
-        </aside>
+
+          <div className="total">
+            <span>Total</span>
+            <strong>{formatarMoeda(valorTotal)}</strong>
+          </div>
+          <button type="submit" className="btn largo">
+            {codigoEnviado ? 'Reenviar pelo WhatsApp' : 'Finalizar pelo WhatsApp'}
+          </button>
+          {itens.length > 0 && !codigoEnviado && (
+            <button type="button" className="link-simples" onClick={limpar}>
+              Esvaziar pedido
+            </button>
+          )}
+        </form>
       </div>
     </div>
   );

@@ -1,73 +1,59 @@
-import { useState } from "react";
-import { cardapioRepository } from "../data/cardapioRepository";
-import { useCarrinho } from "../context/CarrinhoContext";
-import useReveal from "../hooks/useReveal";
-
-const CATEGORIAS = [
-  ["entradas", "Entradas & Petiscos"],
-  ["saladas", "Saladas"],
-  ["individuais", "À la carte · Individuais"],
-  ["compartilhados", "À la carte · Compartilhados"],
-  ["sobremesas", "Sobremesas"],
-  ["drinks", "Drinks"],
-  ["sem-alcool", "Sem álcool"],
-  ["cervejas", "Chopp & Cervejas"],
-  ["destilados", "Destilados"],
-  ["vinhos", "Vinhos & Espumantes"],
-];
+import { useState } from 'react';
+import Cabecalho from '../components/Cabecalho';
+import Seo from '../components/Seo';
+import { useCarrinho } from '../context/CarrinhoContext';
+import { CATEGORIAS, fotoDaCategoria, produtosDaCategoria } from '../data/cardapio';
+import useReveal from '../hooks/useReveal';
+import { formatarMoeda } from '../utils/formatar';
 
 export default function Cardapio() {
-  const [cat, setCat] = useState("entradas");
+  const [categoria, setCategoria] = useState(CATEGORIAS[0]);
   const { adicionar } = useCarrinho();
-  const itens = cardapioRepository.listarPorCategoria(cat);
-  const titulo = CATEGORIAS.find(([c]) => c === cat)[1];
-  useReveal([cat]);
+  useReveal(categoria.id);
 
   return (
     <div className="container pagina-topo">
-      <header className="secao-topo">
-        <p className="sobretitulo">Menu</p>
-        <h1>Cardápio</h1>
-      </header>
+      <Seo
+        titulo="Cardápio"
+        descricao="Cardápio completo do Merak Gastrobar: entradas, pratos à la carte, sobremesas, drinks autorais, cervejas, destilados e vinhos."
+        caminho="/cardapio"
+      />
+      <Cabecalho sobretitulo="Menu" titulo="Cardápio" nivel={1} />
 
       <nav className="categorias" aria-label="Categorias do cardápio">
-        {CATEGORIAS.map(([c, nome]) => (
+        {CATEGORIAS.map((item) => (
           <button
-            key={c}
-            className={c === cat ? "ativa" : ""}
-            onClick={() => setCat(c)}
-            aria-pressed={c === cat}
+            key={item.id}
+            className={item.id === categoria.id ? 'ativa' : undefined}
+            onClick={() => setCategoria(item)}
+            aria-pressed={item.id === categoria.id}
           >
-            {nome}
+            {item.nome}
           </button>
         ))}
       </nav>
 
-      <section key={cat} className="menu">
-        <div className="menu-capa" data-reveal>
-          <img src={itens[0]?.imagem} alt="" />
-          <h2>{titulo}</h2>
+      <section key={categoria.id} className="menu">
+        <div className="menu-capa">
+          <img src={fotoDaCategoria(categoria.id)} alt="" width="600" height="750" fetchPriority="high" />
+          <h2>{categoria.nome}</h2>
         </div>
+
         <ul className="menu-lista">
-          {itens.map((p, i) => (
-            <li
-              key={p.id}
-              className="menu-item"
-              data-reveal
-              style={{ "--atraso": `${Math.min(i, 8) * 40}ms` }}
-            >
+          {produtosDaCategoria(categoria.id).map((produto) => (
+            <li key={produto.id} className="menu-item" data-reveal>
               <div className="menu-linha">
-                <h3>{p.nome}</h3>
-                <span className="preco">{p.precoFormatado}</span>
+                <h3>{produto.nome}</h3>
+                <span className="preco">{formatarMoeda(produto.preco)}</span>
               </div>
-              {p.descricao && <p>{p.descricao}</p>}
+              {produto.descricao && <p>{produto.descricao}</p>}
               <button
                 className="adicionar"
-                onClick={() => adicionar(p.id)}
-                aria-label={`Adicionar ${p.nome}`}
+                onClick={() => adicionar(produto.id)}
+                aria-label={`Adicionar ${produto.nome} ao pedido`}
               >
-                <span className="adicionar-icone" aria-hidden="true"></span>
-                Adicionar pedido
+                <span className="adicionar-icone" aria-hidden="true" />
+                Adicionar ao pedido
               </button>
             </li>
           ))}
