@@ -40,5 +40,11 @@ class CarrinhoController {
       const msg = `*Reserva - Merak Gastrobar*\nNome: ${v('rNome')}\nWhatsApp: ${v('rTel')}\nData: ${v('rData')} às ${v('rHora')}\nPessoas: ${v('rPessoas')}`;
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
     });
+    // Contato: sem envio real (requisito pede só estrutura); apenas confirma e limpa.
+    document.getElementById('formContato').addEventListener('submit', (e) => {
+      e.preventDefault();
+      LayoutComponent.notificar('Mensagem recebida! Retornaremos em breve.');
+      e.target.reset();
+    });
   }
 }

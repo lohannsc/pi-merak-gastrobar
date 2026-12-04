@@ -35,6 +35,40 @@
         <div class="col-12"><button class="btn btn-merak" type="submit">Solicitar Reserva pelo WhatsApp</button></div>
       </form>
     </section>
+    <section id="portfolio" class="mt-5 pt-4">
+      <h2 class="section-title">Portfólio</h2>
+      <div class="row g-3">
+        <figure class="col-6 col-lg-4 galeria-item"><img src="img/cardapio/feijuca.jpg" alt="Feijuca Merak — aos sábados" loading="lazy"><figcaption>Feijuca Merak — aos sábados</figcaption></figure>
+        <figure class="col-6 col-lg-4 galeria-item"><img src="img/cardapio/mix-boteco.jpg" alt="Mix de Boteco" loading="lazy"><figcaption>Mix de Boteco</figcaption></figure>
+        <figure class="col-6 col-lg-4 galeria-item"><img src="img/cardapio/drink-happy-hour.jpg" alt="Happy Hour: chopp e caipirinha pela metade do preço" loading="lazy"><figcaption>Happy Hour: chopp e caipirinha pela metade do preço</figcaption></figure>
+        <figure class="col-6 col-lg-4 galeria-item"><img src="img/cardapio/tabua-frios.jpg" alt="Tábua de Frios" loading="lazy"><figcaption>Tábua de Frios</figcaption></figure>
+        <figure class="col-6 col-lg-4 galeria-item"><img src="img/cardapio/polvo-pure.jpg" alt="Polvo com Purê de Mandioquinha" loading="lazy"><figcaption>Polvo com Purê de Mandioquinha</figcaption></figure>
+        <figure class="col-6 col-lg-4 galeria-item"><img src="img/cardapio/risoto-grana-padano.jpg" alt="Risoto Grana Padano com Ancho" loading="lazy"><figcaption>Risoto Grana Padano com Ancho</figcaption></figure>
+        <figure class="col-6 col-lg-4 galeria-item"><img src="img/cardapio/tartar.jpg" alt="Tartar de Filé" loading="lazy"><figcaption>Tartar de Filé</figcaption></figure>
+        <figure class="col-6 col-lg-4 galeria-item"><img src="img/cardapio/parmegiana.jpg" alt="Parmegiana Merak" loading="lazy"><figcaption>Parmegiana Merak</figcaption></figure>
+        <figure class="col-6 col-lg-4 galeria-item"><img src="img/cardapio/cheesecake.jpg" alt="Cheesecake" loading="lazy"><figcaption>Cheesecake</figcaption></figure>
+      </div>
+    </section>
+    <section id="contato" class="painel mt-5">
+      <h2 class="section-title text-start">Contato</h2>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <form id="formContato" class="row g-3">
+            <div class="col-md-6"><label class="form-label muted small" for="cNome">Nome</label><input id="cNome" class="form-control merak-input" required></div>
+            <div class="col-md-6"><label class="form-label muted small" for="cEmail">E-mail</label><input id="cEmail" type="email" class="form-control merak-input" required></div>
+            <div class="col-12"><label class="form-label muted small" for="cAssunto">Assunto</label>
+              <select id="cAssunto" class="form-select merak-input"><option>Dúvida</option><option>Evento / aniversário</option><option>Sugestão</option><option>Elogio</option><option>Reclamação</option></select></div>
+            <div class="col-12"><label class="form-label muted small" for="cMsg">Mensagem</label><textarea id="cMsg" rows="5" class="form-control merak-input" required></textarea></div>
+            <div class="col-12"><button class="btn btn-merak" type="submit">Enviar Mensagem</button></div>
+          </form>
+        </div>
+        <address class="col-lg-5 contato-info">
+          <p><strong class="ivory">Endereço</strong><br>Aldeia Center - Q. 203 Sul, Alameda 9<br>Plano Diretor Sul, Palmas - TO, 77015-222</p>
+          <p><strong class="ivory">Telefone / WhatsApp</strong><br><a href="tel:+5563992588050">(63) 99258-8050</a></p>
+          <iframe class="mapa" title="Mapa do Merak Gastrobar" loading="lazy" src="https://maps.google.com/maps?q=Aldeia%20Center%20Q.%20203%20Sul%20Palmas%20TO&amp;output=embed"></iframe>
+        </address>
+      </div>
+    </section>
   </main>
   <div id="app-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -45,6 +79,7 @@
   <script src="js/components/layoutComponent.js"></script>
   <script src="js/controllers/cardapioController.js"></script>
   <script src="js/controllers/carrinhoController.js"></script>
+  <script src="js/components/motion.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

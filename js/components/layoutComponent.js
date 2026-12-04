@@ -17,13 +17,17 @@ class LayoutComponent {
               <li><a class="nav-link ${ativo('inicio')}" href="index.html">Início</a></li>
               <li><a class="nav-link ${ativo('cardapio')}" href="cardapio.html">Cardápio</a></li>
               <li><a class="nav-link ${ativo('sobre')}" href="sobre.html">Sobre nós</a></li>
+              <li><a class="nav-link" href="sobre.html#portfolio">Portfólio</a></li>
+              <li><a class="nav-link" href="sobre.html#contato">Contato</a></li>
             </ul>
             <a class="cart-link" href="carrinho.html">Carrinho (<span id="contador-carrinho">0</span>)</a>
           </div>
         </div>
       </nav>`;
     carrinhoService.subscribe(() => {
-      document.getElementById('contador-carrinho').textContent = carrinhoService.quantidadeTotal();
+      const c = document.getElementById('contador-carrinho');
+      c.textContent = carrinhoService.quantidadeTotal();
+      c.animate?.([{ transform: 'scale(1.6)', color: 'var(--bronze)' }, { transform: 'scale(1)' }], { duration: 400, easing: 'ease-out' });
     });
   }
   static renderFooter() {

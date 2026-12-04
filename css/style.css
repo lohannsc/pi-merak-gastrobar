@@ -28,8 +28,8 @@ main{flex:1}
 
 /* Hero */
 .hero{min-height:88vh;display:flex;align-items:center;justify-content:center;padding:7rem 1rem 5rem;
-  background:linear-gradient(180deg,rgba(14,14,13,.55) 0%,rgba(14,14,13,.35) 40%,var(--bg) 100%),
-  url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat}
+  background:linear-gradient(180deg,rgba(14,14,13,.7) 0%,rgba(14,14,13,.6) 40%,var(--bg) 100%),
+  url('../img/cardapio/polvo-pure.jpg') center/cover no-repeat}
 .hero-content{max-width:900px;text-align:center}
 
 /* Produtos (grade aberta) */
@@ -57,3 +57,84 @@ main{flex:1}
 .merak-footer h6{color:var(--ivory);font-family:var(--font-display);font-size:1.2rem;font-weight:500;letter-spacing:.05em}
 .merak-footer a{color:var(--bronze);text-decoration:none}
 .toast{background:var(--surface);color:var(--ivory);border:1px solid var(--bronze)}
+
+/* Portfólio / contato */
+.galeria-item{margin:0;position:relative;overflow:hidden}
+.galeria-item img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .4s}
+.galeria-item:hover img{transform:scale(1.06)}
+.galeria-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:.6rem .8rem;font-size:.85rem;background:linear-gradient(transparent,rgba(14,14,13,.85))}
+.contato-info{font-style:normal;color:var(--muted)}
+.contato-info a{color:var(--bronze);text-decoration:none}
+.mapa{width:100%;height:240px;border:var(--line)}
+section[id]{scroll-margin-top:6rem}
+
+/* Responsivo: tablet */
+@media (max-width:991.98px){
+  .section{padding:3.5rem 0}
+  .page-top{padding-top:7rem}
+  .section-title{font-size:2rem}
+  .merak-navbar .navbar-collapse{background:var(--bg);padding:0 1rem 1rem;border-bottom:var(--line)}
+  .hero{min-height:75vh}
+}
+/* Responsivo: celular */
+@media (max-width:575.98px){
+  .section{padding:2.5rem 0}
+  .page-top{padding-top:6rem}
+  .section-title{font-size:1.7rem;margin-bottom:1.5rem}
+  .wordmark b{font-size:1.5rem}
+  .painel{padding:1.25rem}
+  .filtros{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.5rem}
+  .filtros .btn{white-space:nowrap}
+  .produto p{min-height:0}
+  .btn-merak,.btn-merak-outline{width:100%}
+  .filtros .btn{width:auto}
+  .galeria-item figcaption{font-size:.75rem}
+  .mapa{height:200px}
+}
+/* Responsivo: desktop largo */
+@media (min-width:1400px){
+  .section-title{font-size:2.8rem}
+}
+
+/* ===== Motion ===== */
+html{scroll-behavior:smooth}
+/* Revelar ao rolar (só quando o JS está ativo) */
+.motion [data-revelar]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--atraso,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--atraso,0ms),translate .35s ease}
+.motion .galeria-item[data-revelar]{transform:translateY(28px) scale(.96)}
+.motion [data-revelar].visivel{opacity:1;transform:none}
+.motion .section-title[data-revelar]{transform:none;clip-path:inset(0 50% 0 50%);transition:opacity .9s,clip-path 1s cubic-bezier(.2,.7,.2,1)}
+.motion .section-title[data-revelar].visivel{clip-path:inset(0 0 0 0)}
+
+/* Entrada do hero */
+.hero .eyebrow,.hero .display,.hero .d-flex{animation:sobe 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .display{animation-delay:.15s}
+.hero .d-flex{animation-delay:.35s}
+@keyframes sobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.hero{animation:zoomHero 2.4s ease-out both}
+@keyframes zoomHero{from{background-size:115%}to{background-size:cover}}
+
+/* Navbar: ganha fundo ao rolar */
+.merak-navbar{transition:background .35s,padding .35s,box-shadow .35s}
+.merak-navbar.rolada{position:fixed;background:rgba(14,14,13,.92);backdrop-filter:blur(8px);padding:.7rem 0;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.merak-navbar .nav-link{position:relative}
+.merak-navbar .nav-link::after{content:'';position:absolute;left:50%;right:50%;bottom:2px;height:1px;background:var(--bronze);transition:left .3s,right .3s}
+.merak-navbar .nav-link:hover::after,.merak-navbar .nav-link.active::after{left:.5rem;right:.5rem}
+
+/* Barra de progresso de leitura */
+.progresso-scroll{position:fixed;top:0;left:0;right:0;height:2px;background:var(--bronze);transform:scaleX(0);transform-origin:0 50%;z-index:1100;pointer-events:none}
+
+/* Micro-interações */
+.produto:hover{translate:0 -6px}
+.produto img{transition:transform .6s ease,filter .6s}
+.produto{overflow:hidden}
+.produto:hover img{transform:scale(1.05);filter:brightness(1.08)}
+.btn-merak,.btn-merak-outline{position:relative;overflow:hidden}
+.btn-merak:active,.btn-merak-outline:active{transform:scale(.97)}
+.btn-merak::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn-merak:hover::after{left:140%}
+.toast.show{animation:sobe .4s ease both}
+#contador-carrinho{display:inline-block;transition:transform .3s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
