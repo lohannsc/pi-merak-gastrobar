@@ -1,20 +1,19 @@
-# Arquitetura e Padrões de Projeto
+# Arquitetura — Merak Gastrobar (React)
 
-Front-end em camadas (MVC adaptado), sem build.
+```
+src/
+  main.jsx                  ponto de entrada: Router + Provider do carrinho
+  App.jsx                   rotas e layout (Navbar, Footer, Toast)
+  config.js                 WhatsApp, endereço, telefone
+  models/Produto.js         Model: produto e formatação de moeda
+  data/cardapioRepository.js  Repository: os itens reais do cardápio
+  context/CarrinhoContext.jsx Service: estado do pedido, regras RN01–RN03 e localStorage
+  hooks/useReveal.js        animação de entrada ao rolar
+  components/               Navbar, Footer, Toast
+  pages/                    Home, Cardapio, Sobre (portfólio, reservas, contato), Carrinho
+public/img/                 logo, fotos da casa e do cardápio
+```
 
-| Camada | Arquivo | Responsabilidade |
-|---|---|---|
-| View | `*.html` | Estrutura semântica das 4 telas |
-| Estilo | `css/variables.css`, `css/style.css` | Design tokens e componentes |
-| Model | `js/models/Produto.js` | Entidade Produto |
-| Repository | `js/data/cardapioRepository.js` | Fonte de dados do cardápio |
-| Service | `js/services/carrinhoService.js` | Regras do carrinho + localStorage |
-| Component | `js/components/layoutComponent.js` | Navbar, rodapé e toast |
-| Controller | `js/controllers/*.js`, `js/main.js` | Eventos e renderização |
-
-## Padrões
-- **Singleton** — `CarrinhoService` tem instância única.
-- **Observer** — `subscribe()` notifica navbar e comanda a cada mudança.
-- **Repository** — isola os dados; trocar por API/BD não afeta as telas.
-- **Component** — navbar/rodapé escritos uma vez e reutilizados.
-- **Separation of Concerns** — HTML (estrutura), CSS (apresentação), JS (dados, regras, interface).
+- **Rotas** (HashRouter, funciona em hospedagem estática): `/`, `/cardapio`, `/sobre`, `/carrinho`.
+- **Estado:** o pedido fica num Context React e é salvo no localStorage a cada mudança.
+- **Pedido e reserva** são enviados formatados para o WhatsApp da casa.

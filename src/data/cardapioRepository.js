@@ -1,3 +1,5 @@
+import Produto from '../models/Produto';
+
 /** Repository: centraliza os dados do cardápio real do Merak (trocável por API/BD no futuro). */
 class CardapioRepository {
   constructor() {
@@ -276,4 +278,4 @@ class CardapioRepository {
   listarPorCategoria(c) { return !c || c === 'todos' ? this.produtos : this.produtos.filter(p => p.categoria === c); }
   buscarPorId(id) { return this.produtos.find(p => p.id === id) || null; }
 }
-const cardapioRepository = new CardapioRepository();
+export const cardapioRepository = new CardapioRepository();

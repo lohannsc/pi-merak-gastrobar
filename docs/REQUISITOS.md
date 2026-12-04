@@ -10,10 +10,10 @@
 - **RF07** Solicitação de reserva (nome, WhatsApp, data, horário, pessoas) por WhatsApp.
 
 ## Requisitos Não Funcionais
-- **RNF01** Responsivo (grid Bootstrap 5).
-- **RNF02** Código modular em camadas (Model, Repository, Service, Component, Controller).
-- **RNF03** Identidade visual: carvão #0E0E0D, marfim #F4F1EA, bronze #B89768; cantos retos.
-- **RNF04** Funciona nos navegadores modernos sem etapa de build.
+- **RNF01** Responsivo (CSS Grid e media queries).
+- **RNF02** Código modular em camadas: Model (`src/models`), Repository (`src/data`), Service/estado (`src/context`), Componentes e Páginas React.
+- **RNF03** Identidade visual do cardápio, em estilo luxo minimalista: marfim #F5F3EE, verde-musgo #24322A, cobre #B5773A.
+- **RNF04** Aplicação React (Vite): `npm install`, `npm run dev` para desenvolver e `npm run build` para publicar.
 
 ## Regras de Negócio
 - **RN01** Produto repetido incrementa a quantidade, sem duplicar linha.
