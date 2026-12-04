@@ -10,10 +10,8 @@ const Motion = {
     this.revelar();
     this.parallaxHero();
     this.tituloPalavras();
-    this.marquee();
     this.inclinarCards();
     this.botoesMagneticos();
-    this.brilhoCursor();
     this.transicaoPagina();
   },
   /** Título do hero entra palavra por palavra. */
@@ -21,13 +19,6 @@ const Motion = {
     const h = document.querySelector('.hero .display');
     if (!h) return;
     h.innerHTML = h.textContent.split(' ').map((p, i) => `<span class="palavra" style="--i:${i}">${p}</span>`).join(' ');
-  },
-  /** Faixa rolando com o Happy Hour, logo abaixo do hero. */
-  marquee() {
-    const hero = document.querySelector('.hero');
-    if (!hero) return;
-    const txt = '<span>Happy Hour ✦ Chopp &amp; Caipirinha pela metade do preço ✦ Seg a Sex e Dom, 16h às 20h ✦ Feijuca Merak aos sábados ✦</span>';
-    hero.insertAdjacentHTML('afterend', `<div class="marquee" aria-hidden="true"><div class="marquee-trilho">${txt.repeat(4)}</div></div>`);
   },
   /** Inclinação 3D dos cards seguindo o mouse (delegado: vale para cards criados depois). */
   inclinarCards() {
@@ -54,14 +45,6 @@ const Motion = {
       b.classList.add('magnetico');
       b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.25}px ${(e.clientY - r.top - r.height / 2) * 0.35}px`;
     });
-  },
-  /** Halo laranja suave que segue o cursor. */
-  brilhoCursor() {
-    if (!matchMedia('(hover: hover)').matches) return;
-    const g = document.createElement('div');
-    g.className = 'brilho-cursor';
-    document.body.appendChild(g);
-    addEventListener('pointermove', (e) => { g.style.translate = `${e.clientX}px ${e.clientY}px`; }, { passive: true });
   },
   /** Fade ao sair da página por links internos. */
   transicaoPagina() {
