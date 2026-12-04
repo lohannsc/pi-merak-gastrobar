@@ -10,7 +10,7 @@ class LayoutComponent {
     document.getElementById('app-navbar').innerHTML = `
       <nav class="navbar navbar-expand-lg merak-navbar ${solida}">
         <div class="container">
-          <a class="wordmark" href="index.html"><b>MERAK</b><small>GASTROBAR</small></a>
+          <a class="wordmark d-flex align-items-center gap-2" href="index.html"><img src="img/logo.png" alt="Logo Merak Gastrobar" class="logo"><span><b>MERAK</b><small>GASTROBAR</small></span></a>
           <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
           <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav mx-auto gap-lg-4 py-3 py-lg-0">
@@ -32,7 +32,7 @@ class LayoutComponent {
   }
   static renderFooter() {
     document.getElementById('app-footer').innerHTML = `
-      <footer class="merak-footer"><div class="container">
+      <footer class="merak-footer"><div class="container"><img src="img/logo.png" alt="Merak Gastrobar" class="logo-footer">
         <div class="row g-4">
           <div class="col-md-4"><h6>Merak Gastrobar</h6><p>Do almoço ao jantar. Esse é o lugar!</p>
             <a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></div>

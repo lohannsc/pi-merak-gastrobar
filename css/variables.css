@@ -1,7 +1,9 @@
 :root{
-  --bg:#0E0E0D; --surface:#151513; --footer:#090908;
-  --ivory:#F4F1EA; --muted:#9A958C; --bronze:#B89768; --bronze-hover:#C9AA7E;
-  --line:1px solid rgba(244,241,234,.16);
+  /* Paleta do cardápio: verde-musgo, laranja e papel claro */
+  --bg:#2F4035; --surface:#3A4E41; --footer:#24322A;
+  --ivory:#F1EFE9; --muted:#B9BFB4; --bronze:#E8963A; --bronze-hover:#F2A955;
+  --papel:#E4E2DC; --verde:#384C3F;
+  --line:1px solid rgba(241,239,233,.18);
   --font-display:'Cormorant Garamond',Georgia,serif;
   --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
 }
