@@ -20,7 +20,7 @@ html {
   scroll-behavior: smooth;
 }
 body {
- margin: 0;
+  margin: 0;
   background: var(--papel);
   color: var(--tinta);
   font-family: var(--sans);
@@ -149,10 +149,9 @@ p {
   height: 1px;
   background: currentColor;
   transition: transform 0.4s var(--suave-in);
-
 }
 
-.link-seta::after{
+.link-seta::after {
   content: "";
   width: 7px;
   height: 7px;
@@ -218,8 +217,8 @@ p {
   white-space: nowrap;
 }
 .marca img {
-  width: 42px;
-  height: 42px;
+  width: 97px;
+  height: 95px;
   transition: transform 0.8s var(--suave-in);
 }
 .marca:hover img {
@@ -227,8 +226,8 @@ p {
 }
 .marca span {
   font-family: var(--serif);
-  font-size: 1.65rem;
-  font-weight: 400;
+  font-size: 2rem;
+  font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   line-height: 1;
@@ -239,7 +238,7 @@ p {
   gap: clamp(1.5rem, 2.5vw, 2.4rem);
 }
 .nav-links a {
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 500;
@@ -430,8 +429,16 @@ p {
   align-items: baseline;
   gap: 1rem;
 }
+.destaque-info .preco {
+  font-size: 1.4rem;
+  font-weight: 500;
+  flex-shrink: 0;
+}
 .destaque-info h3 {
-  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 0.4rem;
 }
 .destaque p {
   font-size: 0.92rem;
