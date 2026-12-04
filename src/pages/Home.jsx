@@ -60,14 +60,31 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="secao ambientes">
-        {AMBIENTES.map(([src, titulo, txt], i) => (
-          <figure key={src} data-reveal style={{ '--atraso': `${i * 120}ms` }}>
-            <img src={src} alt={txt} loading="lazy" />
-            <figcaption><span>{titulo}</span>{txt}</figcaption>
-          </figure>
-        ))}
-      </section>
+
+<section className="container secao">
+  <header className="secao-topo" data-reveal>
+    <p className="sobretitulo">A experiência</p>
+    <h2>Nossos ambientes</h2>
+  </header>
+
+  <div className="ambientes">
+    {AMBIENTES.map(([src, titulo, txt], i) => (
+      <article
+        key={src}
+        className="ambiente"
+        data-reveal
+        style={{ '--atraso': `${i * 120}ms` }}
+      >
+        <div className="ambiente-img">
+          <img src={src} alt={txt} loading="lazy" />
+        </div>
+        <h3>{titulo}</h3>
+        <p>{txt}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
 
       <section className="faixa-escura">
         <div className="container faixa-conteudo" data-reveal>

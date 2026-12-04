@@ -19,11 +19,9 @@ class CardapioRepository {
     };
     // Fotos reais do cardápio oficial, por item (o restante usa a foto da categoria).
     const FOTO = {
-      'Tábua de Frios': 'tabua-frios', 'Bruschetta': 'bruschetta', 'Mix de Boteco': 'mix-boteco', 'Tartar de Filé': 'tartar',
-      'Feijuca Merak (1 pessoa)': 'feijuca', 'Feijuca Merak (2 pessoas)': 'feijuca',
-      'Fettuccine com Medalhão ao Molho Roti': 'fettuccine-medalhao', 'Risoto Grana Padano com Ancho': 'risoto-grana-padano',
-      'Polvo com Purê de Mandioquinha': 'polvo-pure', 'Parmegiana': 'parmegiana', 'Parmegiana Merak': 'parmegiana',
-      'Parmegiana ao Molho de Camarões': 'parmegiana', 'Cheesecake': 'cheesecake'
+'Bombom Crocante de Camarão': 'bombom-crocante-camarao',
+'Filé Mignon com Shimeji': 'file-mignon-shimeji-merak',
+'Brie Empanado': 'brie-empanado-merak',
     };
     // [nome, preço, descrição]
     const DADOS = {
